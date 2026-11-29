@@ -2975,6 +2975,203 @@ html[data-theme=night] :is(#sheet-02 .v7-cb,#sheet-02 .v4-smp,#v4-services .v4-s
       the Contact section. The calendar itself is not changed. */
 #sheet-06{overflow-x:clip}
 </style>
+<style id="v82-board-css">
+/* v82 · hero booking workflow — glass isometric board (brand: navy #18324A, teal #2C8E7A, lime #C4D94E, gray #CBD3D6, off-white #F7F8F5) */
+.v82-wf{--navy:#18324A;--tl:#2C8E7A;--lm:#C4D94E;--gy:#CBD3D6;--ow:#F7F8F5;
+  --floor1:rgba(255,255,255,.78);--floor2:rgba(226,238,234,.62);--floor-edge:#D5E2DE;--floor-line:rgba(24,50,74,.07);--floor-sh:rgba(24,50,74,.16);
+  --top1:#FFFFFF;--top2:#DDEDE8;--sl1:#CFE4DE;--sl2:#9EC5BA;--sr1:#B9D8CF;--sr2:#86B3A6;--rim:rgba(255,255,255,.95);
+  --tube:rgba(156,216,201,.96);--tube-edge:rgba(44,142,122,.78);--tube-in:rgba(244,252,249,.97);--tube-hi:#fff;--core:#2C8E7A;--side:rgba(214,232,227,.95);--side-edge:rgba(127,184,170,.7);--side-core:#5FA393;
+  --tile1:#FFFFFF;--tile2:#ECF5F2;--ink:#18324A;--ink2:#2C8E7A;
+  --orb1:#F3FAE0;--orb2:#7FD1C0;--orb3:#1F6F60;--glow1:rgba(196,217,78,.42);--glow2:rgba(196,217,78,0);
+  --dome1:rgba(196,217,78,.30);--dome2:rgba(127,209,192,.16);--dome3:rgba(255,255,255,.10);
+  --beam1:rgba(44,142,122,.26);--beam2:rgba(196,217,78,0);
+  margin:0;display:grid;gap:clamp(6px,1vw,12px);color:var(--ink);position:relative}
+html[data-theme=night] .v82-wf{--floor1:rgba(20,38,54,.82);--floor2:rgba(12,26,37,.7);--floor-edge:#1B3344;--floor-line:rgba(127,209,192,.08);--floor-sh:rgba(0,0,0,.45);
+  --top1:#1E3A4D;--top2:#132A3A;--sl1:#16303F;--sl2:#0D1E2A;--sr1:#12293A;--sr2:#0A1822;--rim:rgba(127,209,192,.55);
+  --tube:rgba(24,84,74,.96);--tube-edge:rgba(63,183,156,.7);--tube-in:rgba(9,30,28,.96);--tube-hi:rgba(127,209,192,.7);--core:#3FB79C;--side:rgba(22,52,60,.95);--side-edge:rgba(63,183,156,.4);--side-core:#3E7F72;
+  --tile1:#1A3346;--tile2:#11263A;--ink:#EEF2EE;--ink2:#7FD1C0;
+  --orb1:#E9F5C4;--orb2:#3FB79C;--orb3:#123F38;--glow1:rgba(196,217,78,.30);
+  --dome1:rgba(196,217,78,.22);--dome2:rgba(63,183,156,.14);--dome3:rgba(10,20,29,.05);
+  --beam1:rgba(63,183,156,.34);--beam2:rgba(63,183,156,0)}
+
+/* caption: title + "From visitor → booked call" chips (like the reference) + live badge */
+.v82-cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0}
+.v82-cap>b{font:800 clamp(1.05rem,1.5vw,1.35rem)/1.1 var(--f-display);font-stretch:125%;letter-spacing:-.02em;color:var(--ink);margin-right:2px}
+.v82-route{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--f-body);color:var(--muted,#5d6f7c)}
+.v82-route span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--floor-edge);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+html[data-theme=night] .v82-route span{background:rgba(20,38,54,.8)}
+.v82-route i{font-style:normal}
+.v82-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;border:1px solid var(--floor-edge);font:700 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.v82-live i{width:7px;height:7px;border-radius:50%;background:var(--lm);box-shadow:0 0 0 0 rgba(196,217,78,.6);animation:v82live 2.2s ease-out infinite}
+@keyframes v82live{0%{box-shadow:0 0 0 0 rgba(196,217,78,.6)}80%,100%{box-shadow:0 0 0 7px rgba(196,217,78,0)}}
+
+/* 3D stage: perspective + slow sway (inner) + pointer parallax (outer) */
+.v82-stage{position:relative;perspective:1500px;perspective-origin:50% 30%}
+.v82-tilt{transform-style:preserve-3d;transform:rotateX(var(--py,0deg)) rotateY(var(--px,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.v82-scene{position:relative;transform-style:preserve-3d;transform:rotateX(9deg) rotateY(-5deg);animation:v82sway 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes v82sway{0%{transform:rotateX(10deg) rotateY(-7deg) translateY(0)}50%{transform:rotateX(6deg) rotateY(2deg) translateY(-6px)}100%{transform:rotateX(9deg) rotateY(7deg) translateY(0)}}
+.v82-svg{display:block;width:100%;height:auto;overflow:visible}
+.v82-labs{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+
+/* svg paint */
+.v82s-floor1{stop-color:var(--floor1)}.v82s-floor2{stop-color:var(--floor2)}
+.v82s-top1{stop-color:var(--top1)}.v82s-top2{stop-color:var(--top2)}
+.v82s-sl1{stop-color:var(--sl1)}.v82s-sl2{stop-color:var(--sl2)}.v82s-sr1{stop-color:var(--sr1)}.v82s-sr2{stop-color:var(--sr2)}
+.v82s-orb1{stop-color:var(--orb1)}.v82s-orb2{stop-color:var(--orb2)}.v82s-orb3{stop-color:var(--orb3)}
+.v82s-dome1{stop-color:var(--dome1)}.v82s-dome2{stop-color:var(--dome2)}.v82s-dome3{stop-color:var(--dome3)}
+.v82s-glow1{stop-color:var(--glow1)}.v82s-glow2{stop-color:var(--glow2)}
+.v82s-beam1{stop-color:var(--beam1)}.v82s-beam2{stop-color:var(--beam2)}
+.v82s-tile1{stop-color:var(--tile1)}.v82s-sh1{stop-color:var(--floor-sh);stop-opacity:1}.v82s-sh2{stop-color:var(--floor-sh);stop-opacity:0}.v82s-pk1{stop-color:var(--lm);stop-opacity:.55}.v82s-pk2{stop-color:var(--lm);stop-opacity:0}.v82s-pk3{stop-color:var(--tl);stop-opacity:.5}.v82s-pk4{stop-color:var(--tl);stop-opacity:0}.v82s-tile2{stop-color:var(--tile2)}
+.v82-floor-top{fill:url(#v82gFloor);stroke:var(--rim);stroke-width:1.5;stroke-linejoin:round}
+.v82-floor-edge{fill:var(--floor-edge)}
+.v82-floor-sh{fill:var(--floor-sh);opacity:.55}
+.v82-grid{stroke:var(--floor-line);stroke-width:1;fill:none}
+.v82-dash{stroke:var(--tl);stroke-opacity:.22;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 7;fill:none}
+.v82-tubes use{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.v82-t-sh{stroke:var(--floor-sh);stroke-width:30;transform:translateY(9px);opacity:.28}
+.v82-t-edge{stroke:var(--tube-edge);stroke-width:27}
+.v82-t-body{stroke:var(--tube);stroke-width:23}
+.v82-t-in{stroke:var(--tube-in);stroke-width:12}
+.v82-t-hi{stroke:var(--tube-hi);stroke-width:2.6;transform:translateY(-6px);opacity:.95}
+.v82-t-core{stroke:var(--core);stroke-width:3.4;stroke-dasharray:12 12}
+.v82-tube.side .v82-t-core{animation:none}
+.v82-tube.side .v82-t-edge{stroke:var(--side-edge);stroke-width:19}
+.v82-tube.side .v82-t-body{stroke:var(--side);stroke-width:16}
+.v82-tube.side .v82-t-in{stroke-width:8}
+.v82-tube.side .v82-t-hi{transform:translateY(-4px)}
+.v82-tube.side .v82-t-core{stroke:var(--side-core);stroke-dasharray:3 9}
+@keyframes v82flow{to{stroke-dashoffset:-44}}
+.v82-ped-sh{opacity:.9}
+.v82-ped-rim{fill:none;stroke:var(--rim);stroke-width:1.3;stroke-linejoin:round}
+.v82-tile-bg{stroke:none}
+.v82-tile-rim{fill:none;stroke:var(--rim);stroke-width:1.2}
+html[data-theme=night] .v82-tile-rim{stroke:rgba(127,209,192,.45)}
+.v82-tile-glow{fill:url(#v82gShadow)}
+.v82-i-line{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v82-i-ink{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.v82-i-acc{fill:var(--lm);stroke:var(--ink);stroke-width:1.2}
+.v82-i-acc2{fill:var(--tl)}
+.v82-i-fill1{fill:var(--tl)}.v82-i-fill2{fill:var(--lm)}.v82-i-fill3{fill:var(--navy)}.v82-i-fill4{fill:var(--gy)}
+html[data-theme=night] .v82-i-fill3{fill:#7FD1C0}
+.v82-orb{stroke:rgba(255,255,255,.7);stroke-width:1.2}
+.v82-orb-halo{opacity:.8}
+.v82-orb-hi{fill:#fff;opacity:.55}
+.v82-orb-logo{color:#fff;--hole:#2C8E7A}
+html[data-theme=night] .v82-orb-logo{--hole:#1F7F6B}
+.v82-plat-logo{color:var(--navy);opacity:.22;--hole:transparent}
+html[data-theme=night] .v82-plat-logo{color:#7FD1C0;opacity:.3}
+.v82-topo{fill:none;stroke:var(--tl);stroke-opacity:.16;stroke-width:1.1}
+html[data-theme=night] .v82-topo{stroke:#3FB79C;stroke-opacity:.18}
+.v82-orb-ring{fill:none;stroke:var(--lm);stroke-width:1.6;opacity:.75}
+.v82-orb-ring.back{stroke-dasharray:4 6;opacity:.45}
+.v82-orb-ring.front{stroke-dasharray:120 400;stroke-dashoffset:-160}
+.v82-orb-sat{fill:var(--lm);stroke:#fff;stroke-width:1}
+.v82-hub-glow{animation:v82breath 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes v82breath{50%{opacity:.55}}
+.v82-plat-side{fill:url(#v82gSideL)}
+.v82-plat-top{stroke:var(--rim);stroke-width:1.4}
+.v82-plat-ring{fill:none;stroke:var(--tl);stroke-opacity:.35;stroke-width:1.4;stroke-dasharray:2 5}
+.v82-plat-ring2{fill:none;stroke:var(--tl);stroke-opacity:.22;stroke-width:1.2}
+.v82-beam{opacity:.85;animation:v82beam 4s ease-in-out infinite}
+@keyframes v82beam{50%{opacity:.5}}
+.v82-card{fill:var(--tile1);stroke:var(--rim);stroke-width:1.2}
+html[data-theme=night] .v82-card{stroke:rgba(127,209,192,.4)}
+.v82-card-bar{stroke:var(--floor-edge);stroke-width:1.2}
+.v82-dot1{fill:var(--tl)}.v82-dot2{fill:var(--lm)}.v82-dot3{fill:var(--gy)}
+.v82-card-ln{fill:var(--ink);opacity:.8}.v82-card-ln2{fill:var(--gy)}
+html[data-theme=night] .v82-card-ln2{fill:#2B4152}
+.v82-cursor{fill:var(--ink);stroke:var(--tile1);stroke-width:1.2;stroke-linejoin:round}
+.v82-cal rect{fill:var(--gy);opacity:.8}.v82-cal rect.on{fill:var(--lm);opacity:1}
+html[data-theme=night] .v82-cal rect{fill:#2B4152}
+.v82-dome-glow{animation:v82breath 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.v82-dome-glass{stroke:none}
+.v82-dome-edge{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.6}
+html[data-theme=night] .v82-dome-edge{stroke:rgba(127,209,192,.55)}
+.v82-dome-hi{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.65}
+.v82-dome-rim{fill:none;stroke:var(--lm);stroke-width:1.6;opacity:.7}
+.v82-call{fill:var(--navy);stroke:var(--lm);stroke-width:1.2}
+.v82-call-p{fill:#24496A}.v82-call-p.b{fill:#1F5D52}
+.v82-av{fill:#CBD3D6}.v82-av.b{fill:#C4D94E}
+.v82-rec{fill:#C4D94E;animation:v82blink 1.4s steps(2,end) infinite}
+@keyframes v82blink{50%{opacity:.2}}
+.v82-callbar{fill:#2C8E7A}
+.v82-pk-glow{fill:url(#v82gPk)}
+.v82-pk-dot{fill:var(--lm);stroke:#fff;stroke-width:1.2}
+.v82-pk.side .v82-pk-glow{fill:url(#v82gPk2)}.v82-pk.side .v82-pk-dot{fill:var(--tl)}
+.v82-bob{animation:v82bob 4.6s ease-in-out infinite}
+.v82-bob.b2{animation-duration:5.2s;animation-delay:-1.4s}.v82-bob.b3{animation-duration:4.2s;animation-delay:-2.6s}.v82-bob.b4{animation-duration:5.6s;animation-delay:-.8s}
+.v82-ped:nth-of-type(2n) .v82-bob{animation-delay:-2.2s}.v82-ped:nth-of-type(3n) .v82-bob{animation-delay:-3.4s}
+@keyframes v82bob{50%{transform:translateY(-6px)}}
+.v82-float{animation:v82bob 5s ease-in-out infinite}
+
+/* labels: raised chips that float above the board (translateZ → real 3D parallax while the board moves) */
+.v82-n{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) translateZ(34px);pointer-events:auto;
+  display:inline-flex;align-items:center;gap:.46em;white-space:nowrap;padding:.3em .77em .3em .32em;border-radius:.77em;
+  font:600 12px/1.1 var(--f-body);font-size:var(--v82fs,12px);color:var(--ink);cursor:help;
+  background:rgba(255,255,255,.92);border:1px solid #D5E2DE;box-shadow:0 1px 0 #fff inset,0 3px 0 -1px #C9D9D4,0 10px 18px -10px rgba(24,50,74,.45);
+  transition:box-shadow .2s,background .2s,transform .2s}
+.v82-n b{--c:var(--navy);display:inline-grid;place-items:center;width:2.02em;height:2.02em;padding:0;border-radius:50%;box-sizing:border-box;
+  font:700 .8em/1 var(--f-mono);letter-spacing:-.02em;background:#fff;color:var(--c);border:.16em solid var(--c)}
+.v82-n[data-k=C] b,.v82-n[data-k=R] b{--c:var(--tl)}
+.v82-n.side b{width:auto;height:auto;padding:.32em .5em;border-radius:.45em;border-width:.1em;--c:#476073;background:var(--ow);letter-spacing:.06em}
+.v82-n.hot{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 3px 0 -1px #0B1B29,0 0 0 4px rgba(196,217,78,.22),0 12px 22px -10px rgba(24,50,74,.6)}
+.v82-n.hot b{--c:var(--lm);background:var(--navy);color:var(--lm)}
+.v82-n:hover,.v82-n:focus-visible{outline:none;background:#fff;box-shadow:0 0 0 2px var(--tl),0 0 18px 2px rgba(44,142,122,.35),0 10px 18px -10px rgba(24,50,74,.45)}
+.v82-n.hot:hover,.v82-n.hot:focus-visible{background:var(--navy);box-shadow:0 0 0 2px var(--lm),0 0 20px 3px rgba(196,217,78,.4)}
+html[data-theme=night] .v82-n{background:rgba(22,40,58,.94);border-color:#2B4152;color:#EEF2EE;box-shadow:0 3px 0 -1px #07121A,0 10px 18px -10px rgba(0,0,0,.7)}
+html[data-theme=night] .v82-n b{--c:#EEF2EE;background:#0A141D}
+html[data-theme=night] .v82-n[data-k=C] b,html[data-theme=night] .v82-n[data-k=R] b{--c:#3FB79C}
+html[data-theme=night] .v82-n.side b{--c:#94A6B4;background:#0E1B27}
+html[data-theme=night] .v82-n.hot{background:#EEF2EE;color:#18324A;border-color:#EEF2EE}
+html[data-theme=night] .v82-n.hot b{--c:#C4D94E;background:#18324A;color:#C4D94E}
+html[data-theme=night] .v82-n:hover,html[data-theme=night] .v82-n:focus-visible{background:#1E3A4D;box-shadow:0 0 0 2px #3FB79C,0 0 18px 2px rgba(63,183,156,.4)}
+
+.v82-tip{position:absolute;z-index:6;max-width:240px;padding:9px 11px;border-radius:11px;background:#18324A;color:#EEF2EE;font:500 12.5px/1.45 var(--f-body);
+  box-shadow:0 14px 30px -14px rgba(10,20,29,.6);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s}
+.v82-tip.on{opacity:1;transform:none}
+.v82-tip b{display:block;margin-bottom:2px;font:700 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#C4D94E}
+html[data-theme=night] .v82-tip{background:#EEF2EE;color:#18324A}html[data-theme=night] .v82-tip b{color:#1E6A5B}
+
+.v82-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v82-foot small{font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;color:var(--muted,#5d6f7c)}
+.v82-pause{border:0;background:none;padding:6px 2px;font:600 13px var(--f-body);color:var(--teal-ink,#1E6A5B);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.v82-pause:focus-visible{outline:2px solid var(--tl);outline-offset:2px;border-radius:4px}
+
+/* paused, off-screen or reduced motion: everything stands still */
+.v82-wf.paused *,.v82-wf:not([data-on-screen]) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.v82-wf *{animation:none!important}.v82-pulses{display:none}.v82-pause{display:none}.v82-tilt{transition:none}}
+
+/* small boards (phones): side stations show just their badge; tap for the full name and what it does */
+.v82-wf[data-w~=l] .v82-n[data-k=FAQ]{margin-top:.7em}
+.v82-wf[data-w~=m] .v82-n.side .nm{display:none}
+.v82-wf[data-w~=m] .v82-n.side{padding-right:.46em}
+.v82-wf[data-w~=m] .v82-n[data-k=FAQ]{margin-top:1.1em}
+.v82-wf[data-w~=m] .v82-n[data-k=V]{margin-left:-1.4em}
+.v82-wf[data-w~=s] .v82-n[data-k=C]{margin-left:-.6em}
+.v82-wf[data-w~=s] .v82-n[data-k=L]{margin-left:2.4em}
+.v82-wf[data-w~=s] .v82-n[data-k=H]{margin-left:1.4em}
+.v82-wf[data-w~=s] .v82-n[data-k=FAQ]{margin-left:-1em}
+.v82-wf[data-w~=xs] .v82-n[data-k=V]{margin-left:-2.2em;margin-top:.9em}
+.v82-wf[data-w~=xs] .v82-n[data-k=R]{margin-left:1em}
+.v82-wf[data-w~=xs] .v82-n[data-k=L]{margin-left:3em;margin-top:.5em}
+.v82-wf[data-w~=xxs] .v82-n{font-size:6.4px!important}
+.v82-wf[data-w~=xxs] .v82-n[data-k=V]{margin-left:-2.6em;margin-top:1.4em}
+.v82-wf[data-w~=xxs] .v82-n[data-k=H]{margin-left:1.6em}
+/* phones and small tablets */
+@media (max-width:959px){.v82-scene{animation-duration:20s}.v82-live{margin-left:0}}
+@media (max-width:520px){
+  .v82-route{font-size:11.5px}.v82-route span{padding:4px 8px}
+  .v82-foot small{font-size:10px}
+}
+
+/* v82 · the Atlas map lives in #stage; in Integration mode it is hidden, but one old part of it (the 2024 "booking route"
+   panel) forced itself visible and showed through the hero. Hide all of it in Integration mode. */
+@media (min-width:960px){html[data-v4-mode=ai] #stage,html[data-v4-mode=ai] #stage *{visibility:hidden!important}}
+/* v82 · headline lines no longer touch */
+.mc-title{line-height:1.08!important}
+/* v82 · tablets: put the workflow board under the intro so it has room (it was squeezed beside the text) */
+@media (max-width:959px){.mc-opening{grid-template-columns:1fr!important}.mc-depth-plate{max-width:680px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3101,11 +3298,20 @@ html[data-theme=night] :is(#sheet-02 .v7-cb,#sheet-02 .v4-smp,#v4-services .v4-s
             
           </div>
           <div class="mc-depth-plate">
-          <figure class="v73-board" id="v73Board" aria-label="Booking workflow: a visitor checks times, books and gets reminders; email links let them reschedule or cancel; LUMI answers questions. Google Calendar, Meet, Sheets and Gmail do the work underneath.">
-            <figcaption class="v73-cap"><b>Booking workflow</b><span><i></i>Live on this site</span></figcaption>
-            <div class="v73-stage" aria-hidden="true"><div class="v73-scene v74-back"><div class="v73-shadow"></div><div class="v74-under"><b class="v74-ul">Tools layer</b><span class="v74-tool" style="--x:16">Calendar</span><span class="v74-tool" style="--x:39">Meet</span><span class="v74-tool" style="--x:61">Sheets</span><span class="v74-tool" style="--x:84">Gmail</span></div></div><div class="v73-scene v74-front"><div class="v73-plane"><div class="v74-top"><svg class="v73-routes" viewBox="0 0 440 355" preserveAspectRatio="none"><defs><path id="v73r1" d="M100 42V324"/><path id="v73r2" d="M100 42H294"/><path id="v73r3" d="M100 174H294"/><path id="v73r4" d="M100 174Q235 195 235 255"/><path id="v73r5" d="M100 174Q370 195 370 255"/></defs><g class="v73-lines"><use href="#v73r1"/><use href="#v73r2"/><use href="#v73r3"/><use href="#v73r4"/><use href="#v73r5"/></g><g class="v73-pks"><circle class="v73-pk" r="5.5"><animateMotion dur="4.6s" begin="0s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#v73r1"/></animateMotion></circle><circle class="v73-pk" r="5.5"><animateMotion dur="2.4s" begin=".5s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#v73r2"/></animateMotion></circle><circle class="v73-pk" r="5.5"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#v73r3"/></animateMotion></circle><circle class="v73-pk" r="5.5"><animateMotion dur="2.4s" begin="2.1s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#v73r4"/></animateMotion></circle><circle class="v73-pk" r="5.5"><animateMotion dur="2.8s" begin="2.6s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#v73r5"/></animateMotion></circle></g></svg><i class="v74-sh" style="--x:100;--y:42;--z:44"></i><i class="v74-post" style="--x:100;--y:42;--z:44"></i><span class="v73-n" style="--x:100;--y:42;--z:44" data-n="01" data-tip="Opens the booking calendar on this site."><b class="v79-no">01</b>Visitor</span><i class="v74-sh" style="--x:294;--y:42;--z:34"></i><i class="v74-post" style="--x:294;--y:42;--z:34"></i><span class="v73-n" style="--x:294;--y:42;--z:34" data-n="FAQ" data-tip="LUMI answers common questions right in the browser."><b class="v79-no">FAQ</b>LUMI FAQ</span><i class="v74-sh" style="--x:100;--y:107;--z:52"></i><i class="v74-post" style="--x:100;--y:107;--z:52"></i><span class="v73-n" style="--x:100;--y:107;--z:52" data-n="02" data-tip="n8n reads Google Calendar (read-only), so only free weekday times show."><b class="v79-no">02</b>Check times</span><i class="v74-sh" style="--x:100;--y:174;--z:78"></i><i class="v74-post" style="--x:100;--y:174;--z:78"></i><span class="v73-n hot" style="--x:100;--y:174;--z:78" data-n="03" data-tip="n8n creates the Calendar event, Meet link, Sheets record and confirmation email."><b class="v79-no">03</b>Book &amp; confirm</span><i class="v74-sh" style="--x:294;--y:174;--z:56"></i><i class="v74-post" style="--x:294;--y:174;--z:56"></i><span class="v73-n" style="--x:294;--y:174;--z:56" data-n="API" data-tip="Google Calendar, Meet, Sheets and Gmail do the work."><b class="v79-no">API</b>Google tools</span><i class="v74-sh" style="--x:100;--y:255;--z:46"></i><i class="v74-post" style="--x:100;--y:255;--z:46"></i><span class="v73-n" style="--x:100;--y:255;--z:46" data-n="04" data-tip="An n8n workflow sends a reminder before the call."><b class="v79-no">04</b>Reminders</span><i class="v74-sh" style="--x:235;--y:255;--z:38"></i><i class="v74-post" style="--x:235;--y:255;--z:38"></i><span class="v73-n" style="--x:235;--y:255;--z:38" data-n="LINK" data-tip="A link in the email lets the visitor pick a new time."><b class="v79-no">LINK</b>Reschedule</span><i class="v74-sh" style="--x:370;--y:255;--z:30"></i><i class="v74-post" style="--x:370;--y:255;--z:30"></i><span class="v73-n" style="--x:370;--y:255;--z:30" data-n="LINK" data-tip="A link in the email cancels the booking."><b class="v79-no">LINK</b>Cancel</span><i class="v74-sh" style="--x:100;--y:324;--z:40"></i><i class="v74-post" style="--x:100;--y:324;--z:40"></i><span class="v73-n" style="--x:100;--y:324;--z:40" data-n="05" data-tip="The call happens on Google Meet."><b class="v79-no">05</b>The call</span></div></div></div></div>
-            <div class="v73-foot"><small>Google Calendar · Meet · Sheets · Gmail</small><button class="v73-pause" type="button" aria-pressed="false">Pause motion</button></div>
-          </figure>
+          <figure class="v82-wf" id="v82Wf" aria-label="Booking workflow on this site: 01 a visitor opens the calendar, 02 n8n checks free times in Google Calendar, 03 n8n books and confirms (Calendar event, Meet link, Sheets record, email), 04 a reminder is sent, 05 the call happens on Google Meet. LUMI answers questions; links in the email let visitors reschedule or cancel."><figcaption class="v82-cap"><b>Booking workflow</b><span class="v82-route"><span>From visitor</span><i>to</i><span>booked call</span></span><span class="v82-live"><i></i>Live on this site</span></figcaption><div class="v82-stage"><div class="v82-tilt"><div class="v82-scene"><svg class="v82-svg" viewBox="0 0 760 444" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="v82gFloor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="v82s-floor1"/><stop offset="1" class="v82s-floor2"/></linearGradient>
+<linearGradient id="v82gTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="v82s-top1"/><stop offset="1" class="v82s-top2"/></linearGradient>
+<linearGradient id="v82gSideL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="v82s-sl1"/><stop offset="1" class="v82s-sl2"/></linearGradient>
+<linearGradient id="v82gSideR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="v82s-sr1"/><stop offset="1" class="v82s-sr2"/></linearGradient>
+<radialGradient id="v82gOrb" cx=".38" cy=".32" r=".75"><stop offset="0" class="v82s-orb1"/><stop offset=".55" class="v82s-orb2"/><stop offset="1" class="v82s-orb3"/></radialGradient>
+<radialGradient id="v82gDome" cx=".5" cy=".85" r=".9"><stop offset="0" class="v82s-dome1"/><stop offset=".6" class="v82s-dome2"/><stop offset="1" class="v82s-dome3"/></radialGradient>
+<radialGradient id="v82gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" class="v82s-glow1"/><stop offset="1" class="v82s-glow2"/></radialGradient>
+<linearGradient id="v82gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="v82s-beam1"/><stop offset="1" class="v82s-beam2"/></linearGradient>
+<linearGradient id="v82gTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="v82s-tile1"/><stop offset="1" class="v82s-tile2"/></linearGradient>
+<radialGradient id="v82gPk"><stop offset="0" class="v82s-pk1"/><stop offset="1" class="v82s-pk2"/></radialGradient><radialGradient id="v82gPk2"><stop offset="0" class="v82s-pk3"/><stop offset="1" class="v82s-pk4"/></radialGradient>
+<radialGradient id="v82gShadow"><stop offset="0" class="v82s-sh1"/><stop offset="1" class="v82s-sh2"/></radialGradient><radialGradient id="v82gHalo"><stop offset=".6" class="v82s-pk3"/><stop offset="1" class="v82s-pk4"/></radialGradient>
+<filter id="v82fSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="v82fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><path id="v82r0" d="M190 195L296 248"/><path id="v82r1" d="M296 248L396 198"/><path id="v82r2" d="M396 198L482 241"/><path id="v82r3" d="M482 241L568 284"/><path id="v82r4" d="M190 195L324 128"/><path id="v82r5" d="M396 198L510 141"/><path id="v82r6" d="M482 241L382 291"/><path id="v82r7" d="M190 195L126.9 226.6Q104 238 126.9 249.4L359.1 365.6Q382 377 404.9 365.6L568 284"/><path id="v82r8" d="M324 128L381.1 99.4Q404 88 426.9 99.4L510 141"/><path id="v82r9" d="M382 291L407.1 303.6Q430 315 452.9 303.6L530 265"/></defs><g class="v82-floor"><polygon class="v82-floor-sh" points="380 68 748 252 380 436 12 252"/><polygon class="v82-floor-edge" points="12 230 380 414 748 230 748 240 380 424 12 240"/><polygon class="v82-floor-top" points="380 46 748 230 380 414 12 230"/><path class="v82-grid" d="M410 61L42 245M350 61L718 245M444 78L76 262M316 78L684 262M478 95L110 279M282 95L650 279M512 112L144 296M248 112L616 296M546 129L178 313M214 129L582 313M580 146L212 330M180 146L548 330M614 163L246 347M146 163L514 347M648 180L280 364M112 180L480 364M682 197L314 381M78 197L446 381M716 214L348 398M44 214L412 398"/><path class="v82-topo" d="M663.7 233.8L660.6 234.5L657.1 234.6L653.7 234.3L650.8 234L648.3 233.7L646 233.6L643.7 233.6L641.5 233.4L639.3 233L637.4 232.4L635.6 231.7L633.8 231.1L631.7 230.5L629.2 229.9L626.3 229.1L623.5 228L621.5 226.6L621 225L622 223.4L624.5 222.1L627.6 221.2L630.6 220.5L633 220L634.7 219.3L635.9 218.4L637 217.2L638.6 216L640.7 215.1L643.3 214.6L646 214.5L648.7 214.8L651.2 215.2L653.7 215.7L656.2 216.1L658.7 216.7L660.9 217.6L662.4 218.7L663 220.1L662.8 221.5L662.2 222.8L661.8 224L662 225L663 226.1L664.5 227.5L666 229.1L666.5 230.9L665.8 232.6ZM678.8 241.4L673.1 242.6L666.6 242.8L660.4 242.4L655 241.7L650.3 241.2L646 241L641.8 240.9L637.6 240.6L633.6 239.9L630 238.8L626.8 237.5L623.4 236.3L619.5 235.2L614.7 234L609.3 232.6L604.2 230.6L600.6 228L599.5 225L601.5 222.1L606 219.6L611.7 217.9L617.4 216.7L621.9 215.7L625 214.5L627.2 212.7L629.3 210.6L632.2 208.4L636.2 206.6L640.9 205.7L646 205.6L651 206.1L655.7 206.8L660.4 207.6L665 208.5L669.6 209.6L673.6 211.2L676.4 213.3L677.6 215.9L677.2 218.5L676.1 221L675.3 223.1L675.7 225L677.6 227.1L680.4 229.6L683.1 232.7L684.1 236L682.7 239.1ZM694 249L685.5 250.8L676.1 251L667 250.4L659.1 249.4L652.3 248.7L646 248.5L639.9 248.3L633.8 247.8L627.9 246.8L622.7 245.2L617.9 243.3L613 241.5L607.3 239.8L600.3 238.2L592.4 236.1L584.9 233.2L579.6 229.4L578.1 225L581 220.7L587.5 217.2L595.9 214.6L604.2 212.9L610.7 211.5L615.3 209.6L618.5 207.1L621.6 203.9L625.9 200.7L631.6 198.2L638.6 196.8L646 196.6L653.3 197.3L660.2 198.4L667 199.6L673.8 200.9L680.5 202.5L686.3 204.8L690.4 208L692.2 211.7L691.7 215.5L690 219.1L688.8 222.2L689.4 225L692.1 228L696.3 231.7L700.2 236.2L701.7 241.1L699.7 245.6ZM709.1 256.5L698 258.9L685.6 259.3L673.6 258.4L663.2 257.1L654.2 256.2L646 255.9L637.9 255.7L629.9 255.1L622.2 253.7L615.3 251.6L609 249.1L602.6 246.7L595.1 244.5L585.9 242.4L575.5 239.6L565.6 235.8L558.6 230.8L556.7 225L560.4 219.4L569 214.7L580.1 211.4L590.9 209.1L599.6 207.2L605.5 204.8L609.8 201.4L613.9 197.2L619.5 193L627.1 189.7L636.2 187.9L646 187.6L655.6 188.6L664.7 190.1L673.6 191.6L682.6 193.3L691.4 195.4L699 198.5L704.4 202.6L706.7 207.5L706.1 212.6L703.9 217.2L702.3 221.3L703.1 225L706.7 229L712.2 233.9L717.3 239.8L719.3 246.2L716.7 252.1ZM393.4 376.7L390.5 376.9L388 376.9L385.8 377L383.9 377.2L381.9 377.4L380 377.5L378.1 377.4L376.2 377.1L374.4 376.7L372.7 376.4L370.6 376.1L368.2 375.9L365.4 375.6L362.7 375L360.4 374L359.3 372.8L359.6 371.3L361 370L363.1 368.9L365.3 368L367 367.3L368.1 366.6L368.6 365.6L369 364.5L369.8 363.4L371.2 362.4L373.1 361.7L375.4 361.3L377.7 361.3L380 361.3L382.3 361.4L384.6 361.5L386.9 361.7L389 362.2L390.7 363L391.8 364.1L392.3 365.3L392.4 366.4L392.5 367.4L393.2 368.2L394.6 369L396.6 370L398.5 371.2L399.7 372.6L399.8 374.1L398.5 375.4L396.2 376.2ZM406.8 383.4L401.1 383.7L396 383.8L391.6 384L387.7 384.4L383.9 384.8L380 385L376.1 384.8L372.4 384.2L368.9 383.4L365.3 382.7L361.3 382.2L356.4 381.8L350.8 381.2L345.3 380L340.9 378.1L338.6 375.5L339.1 372.7L342 370L346.3 367.8L350.7 366.1L354.1 364.6L356.1 363.1L357.2 361.2L358.1 359L359.6 356.7L362.4 354.7L366.2 353.4L370.7 352.7L375.4 352.5L380 352.6L384.5 352.8L389.1 353L393.7 353.5L398 354.4L401.5 356L403.7 358.2L404.6 360.6L404.7 362.9L405 364.8L406.4 366.5L409.2 368.1L413.1 370L417 372.4L419.4 375.3L419.6 378.2L417.1 380.7L412.5 382.5ZM420.2 390.1L411.6 390.6L404 390.7L397.4 391L391.6 391.6L385.8 392.2L380 392.5L374.2 392.1L368.6 391.3L363.3 390.1L358 389.1L351.9 388.3L344.6 387.7L336.3 386.8L328 385L321.3 382.1L318 378.3L318.7 374L323 370L329.4 366.7L336 364.1L341.1 361.9L344.2 359.7L345.7 356.9L347.1 353.5L349.5 350.1L353.6 347.1L359.3 345.1L366.1 344L373.1 343.8L380 344L386.8 344.2L393.7 344.5L400.6 345.2L407 346.6L412.2 349L415.5 352.3L416.8 355.9L417.1 359.3L417.6 362.2L419.6 364.7L423.9 367.1L429.7 370L435.4 373.6L439.2 377.9L439.4 382.3L435.6 386.1L428.7 388.7ZM391.7 85.8L390.7 87L389 87.8L386.7 88L384.2 87.8L381.9 87.3L380 86.8L378.3 86.3L376.8 85.9L375.3 85.7L373.8 85.4L372.4 84.9L371.3 84.4L370.3 83.7L369.4 83.1L368.3 82.4L366.9 81.8L365.3 81L363.7 80L362.7 78.9L362.7 77.7L363.8 76.6L365.8 75.9L368.3 75.5L370.7 75.4L372.7 75.3L374.3 75.1L375.5 74.6L376.8 74L378.2 73.3L380 72.8L381.9 72.6L383.9 72.8L385.7 73.2L387.3 73.7L388.8 74.3L390.3 74.9L391.8 75.5L393 76.3L393.7 77.2L393.8 78.1L393.3 79.1L392.3 80L391.5 80.8L391 81.5L391 82.3L391.5 83.3L391.8 84.5ZM403.3 91.7L401.4 94L397.9 95.5L393.3 96.1L388.4 95.7L383.9 94.7L380 93.6L376.7 92.6L373.6 91.9L370.6 91.4L367.6 90.7L364.8 89.9L362.5 88.7L360.6 87.4L358.8 86.1L356.6 84.9L353.8 83.5L350.5 81.9L347.5 80L345.5 77.7L345.4 75.4L347.6 73.3L351.6 71.8L356.5 71L361.4 70.7L365.5 70.5L368.6 70.1L371.1 69.2L373.6 68L376.5 66.6L380 65.6L383.9 65.2L387.8 65.5L391.3 66.3L394.5 67.4L397.6 68.6L400.6 69.7L403.5 71L406 72.5L407.5 74.3L407.7 76.3L406.6 78.3L404.7 80L402.9 81.5L401.9 82.9L402.1 84.6L402.9 86.6L403.6 89.1ZM415 97.5L412.2 101L406.9 103.3L400 104.1L392.6 103.5L385.8 102L380 100.3L375 98.9L370.4 97.8L365.9 97L361.4 96.1L357.3 94.8L353.8 93.1L350.9 91.2L348.1 89.2L344.9 87.3L340.7 85.3L335.8 82.9L331.2 80L328.2 76.6L328.1 73L331.3 69.9L337.3 67.7L344.8 66.5L352.1 66.1L358.2 65.8L362.9 65.2L366.6 63.9L370.3 62L374.7 59.9L380 58.4L385.8 57.8L391.6 58.3L397 59.5L401.8 61.1L406.3 62.8L410.9 64.6L415.3 66.5L419 68.8L421.2 71.5L421.5 74.4L419.8 77.4L417 80L414.4 82.3L412.9 84.4L413.1 86.9L414.4 89.9L415.5 93.6Z"/><path class="v82-dash" d="M74 217L134 247M66 227L100 244M606 177L676 212M608 188L648 208M380 340L420 360M378 351L400 362M452 94L482 109"/></g><g class="v82-tubes"><use href="#v82r0" class="v82-t-sh"/><use href="#v82r1" class="v82-t-sh"/><use href="#v82r2" class="v82-t-sh"/><use href="#v82r3" class="v82-t-sh"/><use href="#v82r4" class="v82-t-sh"/><use href="#v82r5" class="v82-t-sh"/><use href="#v82r6" class="v82-t-sh"/><use href="#v82r7" class="v82-t-sh"/><use href="#v82r8" class="v82-t-sh"/><use href="#v82r9" class="v82-t-sh"/><g class="v82-tube main"><use href="#v82r0" class="v82-t-edge"/><use href="#v82r0" class="v82-t-body"/><use href="#v82r0" class="v82-t-in"/><use href="#v82r0" class="v82-t-hi"/><use href="#v82r0" class="v82-t-core"/></g><g class="v82-tube main"><use href="#v82r1" class="v82-t-edge"/><use href="#v82r1" class="v82-t-body"/><use href="#v82r1" class="v82-t-in"/><use href="#v82r1" class="v82-t-hi"/><use href="#v82r1" class="v82-t-core"/></g><g class="v82-tube main"><use href="#v82r2" class="v82-t-edge"/><use href="#v82r2" class="v82-t-body"/><use href="#v82r2" class="v82-t-in"/><use href="#v82r2" class="v82-t-hi"/><use href="#v82r2" class="v82-t-core"/></g><g class="v82-tube main"><use href="#v82r3" class="v82-t-edge"/><use href="#v82r3" class="v82-t-body"/><use href="#v82r3" class="v82-t-in"/><use href="#v82r3" class="v82-t-hi"/><use href="#v82r3" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r4" class="v82-t-edge"/><use href="#v82r4" class="v82-t-body"/><use href="#v82r4" class="v82-t-in"/><use href="#v82r4" class="v82-t-hi"/><use href="#v82r4" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r5" class="v82-t-edge"/><use href="#v82r5" class="v82-t-body"/><use href="#v82r5" class="v82-t-in"/><use href="#v82r5" class="v82-t-hi"/><use href="#v82r5" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r6" class="v82-t-edge"/><use href="#v82r6" class="v82-t-body"/><use href="#v82r6" class="v82-t-in"/><use href="#v82r6" class="v82-t-hi"/><use href="#v82r6" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r7" class="v82-t-edge"/><use href="#v82r7" class="v82-t-body"/><use href="#v82r7" class="v82-t-in"/><use href="#v82r7" class="v82-t-hi"/><use href="#v82r7" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r8" class="v82-t-edge"/><use href="#v82r8" class="v82-t-body"/><use href="#v82r8" class="v82-t-in"/><use href="#v82r8" class="v82-t-hi"/><use href="#v82r8" class="v82-t-core"/></g><g class="v82-tube side"><use href="#v82r9" class="v82-t-edge"/><use href="#v82r9" class="v82-t-body"/><use href="#v82r9" class="v82-t-in"/><use href="#v82r9" class="v82-t-hi"/><use href="#v82r9" class="v82-t-core"/></g></g><g class="v82-objs"><g class="v82-ped" data-k="FAQ"><ellipse class="v82-ped-sh" cx="324" cy="134" rx="44" ry="17" fill="url(#v82gShadow)"/><polygon fill="url(#v82gSideL)" points="284 114 324 134 324 148 284 128"/><polygon fill="url(#v82gSideR)" points="324 134 364 114 364 128 324 148"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="324 94 364 114 324 134 284 114"/><polygon class="v82-ped-rim" points="324 94 364 114 324 134 284 114"/><ellipse class="v82-tile-glow" cx="324" cy="112" rx="22" ry="6"/><g class="v82-tile" transform="translate(324 74) scale(1.18)"><g class="v82-bob"><rect class="v82-tile-bg" x="-23" y="-23" width="46" height="46" rx="11" fill="url(#v82gTile)"/><rect class="v82-tile-rim" x="-23" y="-23" width="46" height="46" rx="11"/><path d="M-11 -9h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-7 6v-6h-6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" class="v82-i-line"/><path d="M0 -4.5l1.4 3 3.1.4-2.3 2.1.6 3.1L0 2.6-2.8 4.1l.6-3.1-2.3-2.1 3.1-.4z" class="v82-i-acc"/></g></g></g><g class="v82-ped" data-k="API"><ellipse class="v82-ped-sh" cx="510" cy="147" rx="44" ry="17" fill="url(#v82gShadow)"/><polygon fill="url(#v82gSideL)" points="470 127 510 147 510 161 470 141"/><polygon fill="url(#v82gSideR)" points="510 147 550 127 550 141 510 161"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="510 107 550 127 510 147 470 127"/><polygon class="v82-ped-rim" points="510 107 550 127 510 147 470 127"/><ellipse class="v82-tile-glow" cx="510" cy="125" rx="22" ry="6"/><g class="v82-tile" transform="translate(510 87) scale(1.18)"><g class="v82-bob"><rect class="v82-tile-bg" x="-23" y="-23" width="46" height="46" rx="11" fill="url(#v82gTile)"/><rect class="v82-tile-rim" x="-23" y="-23" width="46" height="46" rx="11"/><rect x="-13" y="-12" width="11" height="11" rx="3" class="v82-i-fill1"/><rect x="2" y="-12" width="11" height="11" rx="3" class="v82-i-fill2"/><rect x="-13" y="2" width="11" height="11" rx="3" class="v82-i-fill3"/><rect x="2" y="2" width="11" height="11" rx="3" class="v82-i-fill4"/></g></g></g><g class="v82-plat"><ellipse class="v82-ped-sh" cx="190" cy="203" rx="72" ry="28" fill="url(#v82gShadow)"/><path class="v82-plat-side" d="M126 185A64 32 0 0 0 254 185V195A64 32 0 0 1 126 195Z"/><ellipse class="v82-plat-top" cx="190" cy="185" rx="64" ry="32" fill="url(#v82gTop)"/><ellipse class="v82-plat-ring" cx="190" cy="185" rx="50" ry="25"/><g transform="translate(190 185) scale(1 .5)"><use href="#mcLogo" class="v82-plat-logo" x="-31" y="-24" width="62" height="47"/></g><ellipse class="v82-plat-ring2" cx="190" cy="197" rx="78" ry="39"/><path class="v82-beam" fill="url(#v82gBeam)" d="M140 185A50 25 0 0 0 240 185L216 35A26 8 0 0 0 164 35Z"/><g transform="translate(170 123)"><g class="v82-bob b2"><rect class="v82-card" x="-26" y="-22" width="52" height="40" rx="7"/><path class="v82-card-bar" d="M-26 -12h52"/><circle cx="-19" cy="-17" r="2" class="v82-dot1"/><circle cx="-13" cy="-17" r="2" class="v82-dot2"/><circle cx="-7" cy="-17" r="2" class="v82-dot3"/><rect class="v82-card-ln" x="-18" y="-5" width="26" height="4" rx="2"/><rect class="v82-card-ln2" x="-18" y="3" width="36" height="4" rx="2"/><path class="v82-cursor" d="M12 4l0 13 3.5-3.5 2.8 5.8 2.6-1.3-2.8-5.6 5-.2z"/></g></g><g transform="translate(216 89)"><g class="v82-bob b3"><rect class="v82-card" x="-19" y="-18" width="38" height="34" rx="6"/><path class="v82-card-bar" d="M-19 -9h38"/><g class="v82-cal"><rect x="-14" y="-5" width="6" height="5" rx="1.2"/><rect x="-6" y="-5" width="6" height="5" rx="1.2"/><rect x="1" y="-5" width="6" height="5" rx="1.2"/><rect x="8" y="-5" width="6" height="5" rx="1.2"/><rect x="-14" y="2" width="6" height="5" rx="1.2"/><rect x="-6" y="2" width="6" height="5" rx="1.2" class="on"/><rect x="1" y="2" width="6" height="5" rx="1.2"/><rect x="8" y="2" width="6" height="5" rx="1.2"/><rect x="-14" y="9" width="6" height="5" rx="1.2"/><rect x="-6" y="9" width="6" height="5" rx="1.2"/><rect x="1" y="9" width="6" height="5" rx="1.2"/><rect x="8" y="9" width="6" height="5" rx="1.2"/></g></g></g></g><g class="v82-hub"><ellipse class="v82-hub-glow" cx="396" cy="198" rx="92" ry="40" fill="url(#v82gGlow)"/><polygon fill="url(#v82gSideL)" points="328 178 396 212 396 232 328 198"/><polygon fill="url(#v82gSideR)" points="396 212 464 178 464 198 396 232"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="396 144 464 178 396 212 328 178"/><polygon class="v82-ped-rim" points="396 144 464 178 396 212 328 178"/><polygon fill="url(#v82gSideL)" points="344 171 396 197 396 204 344 178"/><polygon fill="url(#v82gSideR)" points="396 197 448 171 448 178 396 204"/><polygon class="v82-ped-top hubtop" fill="url(#v82gTop)" points="396 145 448 171 396 197 344 171"/><g transform="translate(396 122) scale(1.16)"><g class="v82-float"><ellipse class="v82-orb-ring back" cx="0" cy="6" rx="54" ry="15"/><circle class="v82-orb-halo" r="54" fill="url(#v82gHalo)"/><circle r="38" fill="url(#v82gOrb)" class="v82-orb"/><ellipse class="v82-orb-hi" cx="-12" cy="-19" rx="15" ry="7" transform="rotate(-28 -12 -19)"/><use href="#mcLogo" class="v82-orb-logo" x="-26" y="-20" width="52" height="40"/><ellipse class="v82-orb-ring front" cx="0" cy="6" rx="54" ry="15"/><circle class="v82-orb-sat" r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M54 6A54 15 0 1 1 -54 6A54 15 0 1 1 54 6"/></circle></g></g></g><g class="v82-ped" data-k="R"><ellipse class="v82-ped-sh" cx="482" cy="247" rx="44" ry="17" fill="url(#v82gShadow)"/><polygon fill="url(#v82gSideL)" points="442 227 482 247 482 261 442 241"/><polygon fill="url(#v82gSideR)" points="482 247 522 227 522 241 482 261"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="482 207 522 227 482 247 442 227"/><polygon class="v82-ped-rim" points="482 207 522 227 482 247 442 227"/><ellipse class="v82-tile-glow" cx="482" cy="225" rx="22" ry="6"/><g class="v82-tile" transform="translate(482 187) scale(1.18)"><g class="v82-bob"><rect class="v82-tile-bg" x="-23" y="-23" width="46" height="46" rx="11" fill="url(#v82gTile)"/><rect class="v82-tile-rim" x="-23" y="-23" width="46" height="46" rx="11"/><rect x="-14" y="-9" width="28" height="19" rx="3.5" class="v82-i-line"/><path d="M-13 -7.5l13 9 13-9" class="v82-i-line"/><circle cx="11" cy="-9" r="5" class="v82-i-acc"/></g></g></g><g class="v82-ped" data-k="C"><ellipse class="v82-ped-sh" cx="296" cy="254" rx="44" ry="17" fill="url(#v82gShadow)"/><polygon fill="url(#v82gSideL)" points="256 234 296 254 296 268 256 248"/><polygon fill="url(#v82gSideR)" points="296 254 336 234 336 248 296 268"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="296 214 336 234 296 254 256 234"/><polygon class="v82-ped-rim" points="296 214 336 234 296 254 256 234"/><ellipse class="v82-tile-glow" cx="296" cy="232" rx="22" ry="6"/><g class="v82-tile" transform="translate(296 194) scale(1.18)"><g class="v82-bob"><rect class="v82-tile-bg" x="-23" y="-23" width="46" height="46" rx="11" fill="url(#v82gTile)"/><rect class="v82-tile-rim" x="-23" y="-23" width="46" height="46" rx="11"/><rect x="-13" y="-11" width="26" height="23" rx="4" class="v82-i-line"/><path d="M-13 -4h26M-6 -15v6M6 -15v6" class="v82-i-line"/><circle cx="0" cy="5" r="4.6" class="v82-i-acc2"/><path d="M0 2.6v2.6l1.8 1.2" class="v82-i-ink"/></g></g></g><g class="v82-dome"><ellipse class="v82-dome-glow" cx="568" cy="288" rx="118" ry="50" fill="url(#v82gGlow)"/><ellipse class="v82-plat-ring2" cx="568" cy="287" rx="98" ry="48"/><path class="v82-plat-side" d="M486 272A82 40 0 0 0 650 272V284A82 40 0 0 1 486 284Z"/><ellipse class="v82-plat-top" cx="568" cy="272" rx="82" ry="40" fill="url(#v82gTop)"/><ellipse class="v82-plat-ring" cx="568" cy="272" rx="66" ry="32"/><g transform="translate(568 210)"><g class="v82-bob b4"><rect class="v82-call" x="-44" y="-34" width="88" height="62" rx="10"/><rect class="v82-call-p" x="-38" y="-27" width="37" height="42" rx="6"/><rect class="v82-call-p b" x="1" y="-27" width="37" height="42" rx="6"/><circle class="v82-av" cx="-19.5" cy="-12" r="7"/><path class="v82-av" d="M-31 13a11.5 9 0 0 1 23 0z"/><circle class="v82-av b" cx="19.5" cy="-12" r="7"/><path class="v82-av b" d="M8 13a11.5 9 0 0 1 23 0z"/><circle class="v82-rec" cx="34" cy="22" r="3"/><rect class="v82-callbar" x="-14" y="19" width="28" height="5" rx="2.5"/></g></g><path class="v82-dome-glass" fill="url(#v82gDome)" d="M486 272A82 40 0 0 0 650 272C650 202 616 148 568 148C520 148 486 202 486 272Z"/><path class="v82-dome-edge" d="M486 272C486 202 520 148 568 148C616 148 650 202 650 272"/><path class="v82-dome-hi" d="M504 242C506 194 532 166 560 160"/><ellipse class="v82-dome-rim" cx="568" cy="272" rx="82" ry="40"/></g><g class="v82-ped" data-k="L"><ellipse class="v82-ped-sh" cx="382" cy="297" rx="44" ry="17" fill="url(#v82gShadow)"/><polygon fill="url(#v82gSideL)" points="342 277 382 297 382 311 342 291"/><polygon fill="url(#v82gSideR)" points="382 297 422 277 422 291 382 311"/><polygon class="v82-ped-top" fill="url(#v82gTop)" points="382 257 422 277 382 297 342 277"/><polygon class="v82-ped-rim" points="382 257 422 277 382 297 342 277"/><ellipse class="v82-tile-glow" cx="382" cy="275" rx="22" ry="6"/><g class="v82-tile" transform="translate(382 237) scale(1.18)"><g class="v82-bob"><rect class="v82-tile-bg" x="-23" y="-23" width="46" height="46" rx="11" fill="url(#v82gTile)"/><rect class="v82-tile-rim" x="-23" y="-23" width="46" height="46" rx="11"/><path d="M-10 -2a10 10 0 0 1 17-6" class="v82-i-line"/><path d="M8 -13v6h-6" class="v82-i-line"/><path d="M10 2a10 10 0 0 1-17 6" class="v82-i-line"/><path d="M-8 13v-6h6" class="v82-i-line"/></g></g></g></g><g class="v82-pulses"><g class="v82-pk"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r0"/></animateMotion></g><g class="v82-pk"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="2.8s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r1"/></animateMotion></g><g class="v82-pk"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="2.4s" begin="-2.6s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r2"/></animateMotion></g><g class="v82-pk"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="3s" begin="-3.6s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r3"/></animateMotion></g><g class="v82-pk side"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="3.2s" begin="-0.6s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r4"/></animateMotion></g><g class="v82-pk side"><circle r="10" class="v82-pk-glow"/><circle r="3.6" class="v82-pk-dot"/><animateMotion dur="6.4s" begin="-1s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .3 1"><mpath href="#v82r7"/></animateMotion></g></g></svg><div class="v82-labs"><button type="button" class="v82-n" data-k="V" style="--x:20.5%;--y:56.1%" data-tip="Opens the booking calendar on this site."><b>01</b><span class="nm">Visitor</span></button><button type="button" class="v82-n side" data-k="FAQ" style="--x:27.1%;--y:37.8%" data-tip="LUMI answers common questions right in the browser."><b>FAQ</b><span class="nm">LUMI FAQ</span></button><button type="button" class="v82-n" data-k="C" style="--x:36.8%;--y:64.4%" data-tip="n8n reads Google Calendar (read-only), so only free weekday times show."><b>02</b><span class="nm">Check times</span></button><button type="button" class="v82-n hot" data-k="H" style="--x:57.9%;--y:9%" data-tip="n8n creates the Calendar event, Meet link, Sheets record and confirmation email."><b>03</b><span class="nm">Book &amp; confirm</span></button><button type="button" class="v82-n side" data-k="API" style="--x:80.5%;--y:18.2%" data-tip="Google Calendar, Meet, Sheets and Gmail do the work."><b>API</b><span class="nm">Google tools</span></button><button type="button" class="v82-n" data-k="R" style="--x:65%;--y:62.8%" data-tip="An n8n workflow sends a reminder before the call."><b>04</b><span class="nm">Reminders</span></button><button type="button" class="v82-n side" data-k="L" style="--x:50.3%;--y:74.1%" data-tip="Links in the email let the visitor pick a new time or cancel the booking."><b>LINK</b><span class="nm">Reschedule · Cancel</span></button><button type="button" class="v82-n" data-k="D" style="--x:74.7%;--y:77.9%" data-tip="The call happens on Google Meet."><b>05</b><span class="nm">The call</span></button></div></div></div><div class="v82-tip" role="tooltip" hidden></div></div><div class="v82-foot"><small>n8n · Google Calendar · Meet · Sheets · Gmail</small><button class="v82-pause" type="button" aria-pressed="false">Pause motion</button></div></figure>
           </div>
         </div>
       </article>
@@ -7919,6 +8125,34 @@ b.querySelectorAll('.v73-n[data-tip]').forEach(function(n){
    (the calendar asks n8n only after a visitor picks a date). */
 (function(){function go(){if(window.mountBooking)window.mountBooking();}
 addEventListener('load',function(){setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(go,{timeout:500});},800);});})();
+</script>
+<script>/* v82 · hero booking workflow: tips on hover/focus, pointer parallax, pause button, pause when off-screen. Sends nothing anywhere. */
+(function(){var f=document.getElementById('v82Wf');if(!f)return;
+var svg=f.querySelector('svg'),btn=f.querySelector('.v82-pause'),tilt=f.querySelector('.v82-tilt'),stage=f.querySelector('.v82-stage'),tip=f.querySelector('.v82-tip'),paused=false,on=true;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+function sync(){var run=on&&!paused&&!(rm&&rm.matches);try{run?svg.unpauseAnimations():svg.pauseAnimations()}catch(e){}f.classList.toggle('paused',paused)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){on=es[0].isIntersecting;on?f.setAttribute('data-on-screen',''):f.removeAttribute('data-on-screen');sync()}).observe(f);else f.setAttribute('data-on-screen','');
+btn.addEventListener('click',function(){paused=!paused;btn.setAttribute('aria-pressed',paused);btn.textContent=paused?'Play motion':'Pause motion';sync()});
+if(rm&&rm.addEventListener)rm.addEventListener('change',sync);sync();
+/* label size follows the board's width (no container queries: they would restyle every animation frame) */
+function size(){var w=stage.clientWidth;if(!w)return;f.style.setProperty('--v82fs',Math.max(7,Math.min(12,w*.0172)).toFixed(2)+'px');
+ f.setAttribute('data-w',(w<=540?'l ':'')+(w<=460?'m ':'')+(w<=380?'s ':'')+(w<=345?'xs ':'')+(w<=310?'xxs':''))}
+size();if('ResizeObserver' in window)new ResizeObserver(size).observe(stage);else addEventListener('resize',size);
+/* pointer parallax (mouse only) */
+var raf=0,tx=0,ty=0;
+if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ f.addEventListener('pointermove',function(e){if(paused||(rm&&rm.matches))return;var r=f.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5);if(!raf)raf=requestAnimationFrame(function(){raf=0;tilt.style.setProperty('--px',(tx*8).toFixed(2)+'deg');tilt.style.setProperty('--py',(-ty*6).toFixed(2)+'deg')})});
+ f.addEventListener('pointerleave',function(){tilt.style.setProperty('--px','0deg');tilt.style.setProperty('--py','0deg')});}
+/* tips */
+function show(n){var b=n.querySelector('b');tip.innerHTML='';var h=document.createElement('b');h.textContent=b.textContent+' · '+n.querySelector('.nm').textContent;tip.appendChild(h);tip.appendChild(document.createTextNode(n.getAttribute('data-tip')));tip.hidden=false;
+ var s=stage.getBoundingClientRect(),r=n.getBoundingClientRect(),w=tip.offsetWidth,h2=tip.offsetHeight,x=r.left-s.left+r.width/2-w/2,y=r.top-s.top-h2-10;
+ if(y<0)y=r.bottom-s.top+10;x=Math.max(0,Math.min(x,s.width-w));tip.style.left=x+'px';tip.style.top=y+'px';requestAnimationFrame(function(){tip.classList.add('on')})}
+function hide(){tip.classList.remove('on')}
+f.querySelectorAll('.v82-n').forEach(function(n){n.setAttribute('aria-label',n.querySelector('b').textContent+' '+n.querySelector('.nm').textContent+': '+n.getAttribute('data-tip'));
+ n.addEventListener('mouseenter',function(){show(n)});n.addEventListener('mouseleave',hide);n.addEventListener('focus',function(){show(n)});n.addEventListener('blur',hide);
+ n.addEventListener('click',function(){tip.classList.contains('on')?hide():show(n)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+})();
 </script>
 </body>
 </html>
